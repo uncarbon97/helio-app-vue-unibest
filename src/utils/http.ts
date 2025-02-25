@@ -1,4 +1,5 @@
 import { CustomRequestOptions } from '@/interceptors/request'
+import { useUserStore } from '@/store'
 
 export const http = <T>(options: CustomRequestOptions) => {
   // 1. 返回 Promise 对象
@@ -16,9 +17,11 @@ export const http = <T>(options: CustomRequestOptions) => {
           // 2.1 提取核心数据 res.data
           resolve(res.data as IResData<T>)
         } else if (res.statusCode === 401) {
+          // Helio: 放开清理用户信息，跳转到登录页
           // 401错误  -> 清理用户信息，跳转到登录页
-          // userStore.clearUserInfo()
-          // uni.navigateTo({ url: '/pages/login/login' })
+          const userStore = useUserStore()
+          userStore.clearUserInfo()
+          uni.navigateTo({ url: '/pages/me/login/login' })
           reject(res)
         } else {
           // 其他错误 -> 根据后端错误信息轻提示
@@ -76,5 +79,26 @@ export const httpPost = <T>(
   })
 }
 
+/**
+ * Helio: PUT 请求
+ * @param url 后台地址
+ * @param data 请求body参数
+ * @param query 请求query参数，post请求也支持query，很多微信接口都需要
+ * @returns
+ */
+export const httpPut = <T>(
+  url: string,
+  data?: Record<string, any>,
+  query?: Record<string, any>,
+) => {
+  return http<T>({
+    url,
+    query,
+    data,
+    method: 'PUT',
+  })
+}
+
 http.get = httpGet
 http.post = httpPost
+http.put = httpPut

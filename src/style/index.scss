@@ -16,3 +16,23 @@ page {
   // 修改按钮背景色
   // --wot-button-primary-bg-color: green;
 }
+
+// Helio: 全屏-50px
+.full-screen-50px {
+  min-height: calc(100vh - 50rpx);
+}
+
+// Helio: 全屏-120px
+.full-screen-120px {
+  min-height: calc(100vh - 120rpx);
+}
+
+// Helio: 用于展示头像的圆形框 4rem * 4rem
+.image-avatar-16 {
+  @apply w-16 h-16 rounded-full;
+}
+
+// Helio: 用于展示头像的圆形框 2rem * 2rem
+.image-avatar-8 {
+  @apply w-8 h-8 rounded-full;
+}

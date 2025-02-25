@@ -53,7 +53,8 @@ const httpInterceptor = {
     const userStore = useUserStore()
     const { token } = userStore.userInfo as unknown as IUserInfo
     if (token) {
-      options.header.Authorization = `Bearer ${token}`
+      // Helio: 不带Bearer 前缀
+      options.header.Authorization = `${token}`
     }
   },
 }
