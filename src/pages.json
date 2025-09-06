@@ -94,6 +94,44 @@
       "style": {
         "navigationBarTitleText": "编辑资料"
       }
+    },
+    {
+      "path": "pages/biz/ai-design/wizard/Wizard",
+      "type": "page"
+    },
+    {
+      "path": "pages/biz/home-decoration/desc2image/desc2image copy",
+      "type": "page",
+      "style": {
+        "navigationBarTitleText": "描述生图"
+      }
+    },
+    {
+      "path": "pages/biz/home-decoration/desc2image/desc2image",
+      "type": "page",
+      "style": {
+        "navigationBarTitleText": "描述生图"
+      }
+    },
+    {
+      "path": "pages/biz/ai-design/wizard/steps/ConfirmationStep",
+      "type": "page"
+    },
+    {
+      "path": "pages/biz/ai-design/wizard/steps/DesignStyleStep",
+      "type": "page"
+    },
+    {
+      "path": "pages/biz/ai-design/wizard/steps/FurnitureSettingsStep",
+      "type": "page"
+    },
+    {
+      "path": "pages/biz/ai-design/wizard/steps/RoomTypeStep",
+      "type": "page"
+    },
+    {
+      "path": "pages/biz/ai-design/wizard/steps/VisualStyleStep",
+      "type": "page"
     }
   ],
   "subPackages": []
